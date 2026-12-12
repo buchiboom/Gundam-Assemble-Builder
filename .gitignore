@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env*
+.DS_Store
+Thumbs.db
+*.pdf
+*.zip
+*.png
+*.webp
+*-backup.json

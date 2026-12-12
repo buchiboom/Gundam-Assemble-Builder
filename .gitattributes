@@ -1,0 +1,7 @@
+* text=auto eol=lf
+/index.html binary
+/src/full.json binary
+/src/book.json binary
+/src/pa.js binary
+/src/vendor/embed.css binary
+/src/vendor/pdf-lib.min.js binary
