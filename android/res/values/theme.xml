@@ -1,0 +1,9 @@
+<resources>
+    <color name="navy">#101C31</color>
+    <style name="Assembler" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/navy</item>
+        <item name="android:navigationBarColor">@color/navy</item>
+        <item name="android:windowBackground">@color/navy</item>
+        <item name="android:colorAccent">#195BD8</item>
+    </style>
+</resources>

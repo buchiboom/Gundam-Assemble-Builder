@@ -27,6 +27,10 @@ function keyword(word=''){
  let input=dialog.querySelector('input')
  function update(){
  let key=norm(input.value.trim()),alias=norm(terms.get(key)||key)
+ for(const btn of dialog.querySelectorAll('[data-a=quick]')){
+  const value=norm(btn.dataset.id)
+  btn.setAttribute('aria-pressed',norm(terms.get(value)||value)===alias)
+ }
  let query=([t])=>norm(t)===alias?0:norm(t).startsWith(key)?1:norm(t).includes(key)?2:3
  let entries=gloss.concat(topics.map(([t,p])=>[t,'',p])).filter(r=>query(r)<3||norm(r[1]).includes(key)).sort((a,b)=>query(a)-query(b))
  dialog.querySelector('.entries').innerHTML=entries.map(([t,s,p])=>`<div class="entry"><div class="row"><h3>${esc(t)}</h3>${b('page','p. '+p,'blue','book',p)}</div>${esc(s||'See the full rulebook section.')}</div>`).join('')||`<p>No glossary entry. ${b('full','Search rulebook','blue','book',input.value)}</p>`
@@ -54,9 +58,8 @@ function book(n=lastPage,q=''){
  el.turn=p=>{expand(false);input.blur();show(p)}
  input.value=q;input.oninput=()=>{expand(true);search()};expand(!!q);show(n)
 }
-function zoom(url,fromIndex=false){
+function zoom(url){
  let el=pop('Full view',`<div style="overflow:auto;max-height:78dvh"><img style="display:block;width:100%;cursor:zoom-in" src="${url}" alt="Enlarged view"></div>`,'detail')
- if(fromIndex&&phoneWidth.matches)Object.assign(el.querySelector('img').style,{width:'180%',cursor:'zoom-out'})
  el.querySelector('img').onclick=e=>{let s=e.target.style;s.width=s.width==='100%'?'180%':'100%';s.cursor=s.width==='100%'?'zoom-in':'zoom-out'}
 }
 

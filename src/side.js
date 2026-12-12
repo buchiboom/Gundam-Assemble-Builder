@@ -18,7 +18,7 @@ function side(){
  ${section(0)}${section(1)}
  ${bad.length?`<p class="tiny bad">${bad.length} tactics missing a title or trait. You can save this draft.</p>`:full?'<p class="tiny ok">Counts and traits match. Check scenario rules and targets.</p>':''}
  ${deck().some(c=>c.special)?'<p class="tiny bad">Includes scenario cards. Check scenario instructions.</p>':''}
- </div><div class="flex trayend">${b('save','Save list','btn primary','save')}${b('print','Print','btn','print')}${mini('menu','List options','more','','btn')}</div>`
+ </div><div class="flex trayend">${b('save','Save list','btn primary','save')}${mini('menu','List options','more','','btn')}</div>`
  $('#name').oninput=e=>{d.name=e.target.value;persist()}
  $('.traybody').scrollTop=y
  $('#float').innerHTML=`<span>${ic('stack',20)} Battle list</span><span>${ic('unit')} ${normal()}/${d.size}${ships()?' + C':''}</span><span>${ic('tactic')} ${deck().length}/${limit()}</span>${ic('right')}`
@@ -78,10 +78,13 @@ function replace(next){
  if((d.units.length||d.tactics.length||d.name)&&JSON.stringify(prior)!==JSON.stringify(d)&&!confirm('Replace this unsaved draft? Cancel to save it first.'))return
  d=structuredClone(next);closeAll();persist();side();go(0)
 }
-function download(url,name){let a=document.createElement('a');a.href=url;a.download=name;a.click()}
+function download(url,name){
+ if(window.saveOnDevice)return window.saveOnDevice(url,name)
+ let a=document.createElement('a');a.href=url;a.download=name;a.click()
+}
 function backup(){
  let url=URL.createObjectURL(new Blob([JSON.stringify({lists:state.lists,draft:d,fav:state.fav,owned:state.owned,onlyMine:state.onlyMine},null,2)],{type:'application/json'}))
- download(url,'Gundam-Assemble-backup.json');setTimeout(()=>URL.revokeObjectURL(url),5000)
+ download(url,'Gundam-Assembler-backup.json');setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 $('#import').onchange=async e=>{
  try{

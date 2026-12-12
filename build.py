@@ -17,8 +17,8 @@ def bundle():
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate card ID")
     scripts = [
-        "vendor/pdf-lib.min", "pa", "core", "collection", "side",
-        "reader", "events", "print",
+        "core", "collection", "side",
+        "reader", "events", "native",
     ]
     parts = {
         "fonts": read("vendor/embed.css"),
@@ -27,7 +27,7 @@ def bundle():
         "book": book,
         "js": "\n".join(read(name + ".js") for name in scripts),
         "lic": "".join(read("vendor/" + f) for f in
-                       ["pdf-lib-LICENSE.md", "inter.txt", "barlowcondensed.txt"]),
+                       ["inter.txt", "barlowcondensed.txt"]),
     }
     html = read("app.html")
     for key, value in parts.items():

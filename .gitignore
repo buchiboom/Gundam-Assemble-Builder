@@ -8,3 +8,14 @@ Thumbs.db
 *.png
 *.webp
 *-backup.json
+
+# Android build outputs and private signing materials
+android/build/
+android/local.properties
+*.keystore
+*.p12
+*.jks
+*.key
+*.pem
+*.dpapi
+*.idsig

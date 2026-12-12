@@ -20,8 +20,7 @@ document.addEventListener('click',e=>{
  case 'toggle':case 'remove':change(c,a==='remove');break
  case 'settings':settings();break
  case 'apply':apply();break
- case 'suggest':pop('Suggested tactics','<div class="suggestions pad stack"></div>');suggestBody();break
- case 'faceZoom':zoom(el.querySelector('img').src,true);break
+ case 'suggest':pop('Suggested tactics','<div class="suggestions pad stack"></div>','suggestPanel');suggestBody();break
  case 'faceFlip':{
   const art=!artwork.has(id)
   if(art)artwork.add(id);else artwork.delete(id)
@@ -36,8 +35,8 @@ document.addEventListener('click',e=>{
  case 'close':dlg.close();break
  case 'save':save();break
  case 'savecopy':dlg.close();save(true);break
- case 'menu':pop('List options',`<div class="pad stack">${b('savecopy','Save as a copy','btn','copy')}${b('settings','Battle settings','btn','filter')}${b('print','Print battle sheet','btn','list')}${b('saved','Saved lists and backups','btn','folder')}</div>`);break
- case 'print':printList();break
+ case 'menu':pop('List options',`<div class="pad stack">${b('savecopy','Save as a copy','btn','copy')}${b('settings','Battle settings','btn','filter')}${b('saved','Saved lists and backups','btn','folder')}</div>`);break
+
  case 'saved':saved();break
  case 'new':replace(fresh());break
  case 'load':replace(l);break
