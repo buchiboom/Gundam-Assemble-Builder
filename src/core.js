@@ -57,6 +57,36 @@ function tile(c){
 }
 function blob(url){let [type,raw]=url.split(',');return URL.createObjectURL(new Blob([Uint8Array.from(atob(raw),s=>s.charCodeAt(0))],{type:type.slice(5,-7)}))}
 CARDS.forEach(c=>{if(c.sheet){c.front=blob(c.sheet);delete c.sheet}c.url=blob(c.art);delete c.art})
+// Printed card IDs identify the product. Dates are Bandai's Japanese launch dates.
+const releaseDates={
+ ST01:'2026-10-31', DX01:'2026-12-12', EX01:'2026-10-31',
+ EX02:'2026-10-31', PA01:'2026-10-31'
+}
+const releaseOf=c=>releaseDates[c.id.slice(0,4)]
+const byRelease=()=>order==='newest'||order==='oldest'
+function compareCards(a,b){
+ if(byRelease()){
+  const x=releaseOf(a),y=releaseOf(b)
+  if(!x||!y)return Number(!!y)-Number(!!x)
+  // Stable sort preserves the catalog's set and card order on equal dates.
+  return order==='newest'?y.localeCompare(x):x.localeCompare(y)
+ }
+ if(order==='name')return a.n.localeCompare(b.n)
+ if(order==='TL')return (+a.TL||100)-(+b.TL||100)
+ return +b[order]-a[order]
+}
+function cardResults(cards){
+ if(!byRelease())return cards.map(tile).join('')
+ const format=new Intl.DateTimeFormat(tr('en-GB','th-TH-u-ca-gregory'),{
+  day:'numeric',month:'long',year:'numeric',timeZone:'UTC'
+ })
+ return cards.map((c,i)=>{
+  const date=releaseOf(c)
+  if(i&&date===releaseOf(cards[i-1]))return tile(c)
+  const label=date?`<time datetime="${date}">${format.format(new Date(date))}</time>`:tr('Date unknown','ไม่ทราบวันวางจำหน่าย')
+  return `<h2 class="releaseGroup">${label}<span>${tr('Japan release','วันวางจำหน่ายในญี่ปุ่น')}</span></h2>`+tile(c)
+ }).join('')
+}
 function catalog(){
  refreshSets()
  $('#tabs').innerHTML=types.map((t,j)=>b('tab',`${t}<span class="num">${CARDS.filter(c=>c.k===j&&available(c)).length}</span>`,tab===j?'sel':'',icons[j],j)).join('')
@@ -64,14 +94,18 @@ function catalog(){
  for(let e of $$('.seg button')){let active=state.mode===e.dataset.a;e.classList.toggle('on',active);e.setAttribute('aria-pressed',active)}
  $('#filters').classList.toggle('on',!!(filtering||trait||kind||order||match))
  let tags=uniq(CARDS.filter(c=>c.k===tab&&available(c)).flatMap(c=>c.tags)).sort()
- $('#options').innerHTML=(filtering?select('Trait','trait',[['','All traits'],...tags.map(v=>[v,v])],trait)+(tab===1?select('Type','kind',[['','All types'],...['Attack','Command','Response'].map(v=>[v,v])],kind):'')+select('Sort','sort',[['','Set order'],['name','Name A–Z'],...(!tab?[['HP','Highest HP'],['VP','Highest VP'],['TL','Lowest TL']]:[])],order):'')+(tab===1?b('match',tr('Matches squad','ใช้กับ Squad นี้ได้'),match?'btn on':'btn',match?'check':'filter')+b('suggest',tr('Suggest tactics','แนะนำ Tactics'),'btn','spark'):'')
+ $('#options').innerHTML=(filtering?select('Trait','trait',[['','All traits'],...tags.map(v=>[v,v])],trait)+(tab===1?select('Type','kind',[['','All types'],...['Attack','Command','Response'].map(v=>[v,v])],kind):'')+select(tr('Sort','เรียงตาม'),'sort',[
+  ['',tr('Set order','เรียงตามชุด')],
+  ['newest',tr('Release date · Newest first','วันวางจำหน่าย · ใหม่สุดก่อน')],
+  ['oldest',tr('Release date · Oldest first','วันวางจำหน่าย · เก่าสุดก่อน')],
+  ['name',tr('Name A–Z','ชื่อ A–Z')],...(!tab?[['HP','Highest HP'],['VP','Highest VP'],['TL','Lowest TL']]:[])],order):'')+(tab===1?b('match',tr('Matches squad','ใช้กับ Squad นี้ได้'),match?'btn on':'btn',match?'check':'filter')+b('suggest',tr('Suggest tactics','แนะนำ Tactics'),'btn','spark'):'')
  draw()
 }
 function draw(){
  let words=norm($('#q').value).split(/\s+/),pack=$('#pack').value
  let g=CARDS.filter(c=>c.k===tab&&available(c)&&(!stars||state.fav.includes(c.id))&&(!trait||c.tags.includes(trait))&&(!kind||c.Effect===kind)&&(!match||!missing(c).length)&&words.every(w=>c.search.includes(w)))
- if(order)g.sort((a,b)=>order==='name'?a.n.localeCompare(b.n):order==='TL'?(+a.TL||100)-(+b.TL||100):+b[order]-a[order])
- $('#results').innerHTML=((trait||kind||order||stars||pack||words.join('')||match)?`<div class="row tiny" style="margin-bottom:12px">${g.length} ${tr("results","รายการ")} ${b('reset',tr('Clear filters','ล้างตัวกรอง'),'blue','x')}</div>`:'')+(g.length?`<div class="${state.mode}" data-category="${tab}">${g.map(tile).join('')}</div>`:`<div class="sheet stack"><h3>No matching ${types[tab].toLowerCase()} cards</h3><p>${stars?'Star cards to save them here.':state.onlyMine?'Try another tab or browse all sets.':'Try another tab or clear your filters.'}</p>${state.onlyMine?b('onlyMine','Show all sets','btn'):b('reset','Show all in this tab','btn')}</div>`)
+ if(order)g.sort(compareCards)
+ $('#results').innerHTML=((trait||kind||order||stars||pack||words.join('')||match)?`<div class="row tiny" style="margin-bottom:12px">${g.length} ${tr("results","รายการ")} ${b('reset',tr('Clear filters','ล้างตัวกรอง'),'blue','x')}</div>`:'')+(g.length?`<div class="${state.mode}" data-category="${tab}">${cardResults(g)}</div>`:`<div class="sheet stack"><h3>No matching ${types[tab].toLowerCase()} cards</h3><p>${stars?'Star cards to save them here.':state.onlyMine?'Try another tab or browse all sets.':'Try another tab or clear your filters.'}</p>${state.onlyMine?b('onlyMine','Show all sets','btn'):b('reset','Show all in this tab','btn')}</div>`)
 }
 function reset(){trait=kind=order=$('#q').value=$('#pack').value='';match=stars=filtering=false;catalog()}
 function go(k){tab=k;$('#side').classList.remove('open');reset();window.scrollTo(0,0)}

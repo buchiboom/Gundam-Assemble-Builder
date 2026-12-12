@@ -1,6 +1,6 @@
-# Gundam Assembler v0.02
+# Gundam Assembler v0.03
 
-**[Download the Android APK · v0.02](https://github.com/buchiboom/Gundam-Assemble-Builder/releases/download/v0.02/Gundam-Assembler-v0.02.apk)**
+**[Android APK · v0.03](releases/Gundam-Assembler-v0.03.apk)**
 
 An offline, personal reference for the English edition of Gundam Assemble. The December 2026 snapshot includes 116 cards and the 59-page Core Rulebook v1.3.
 
@@ -12,12 +12,13 @@ The Thai text is an unofficial reading aid. Names, keywords, the original images
 
 ## Open the app
 
-**Android** — Open the downloaded APK on your phone. If you have v0.01, choose **Update** to keep your saved lists. The app requires Android 8.0 or later and a modern Android System WebView. It works offline and requests no internet permission. Version 0.02 has version code 3 and package ID `com.buchiboom.gundamassembler`.
+**Android** — Open the downloaded APK on your phone. If you have an earlier version, choose **Update** to keep your saved lists. The app requires Android 8.0 or later and a modern Android System WebView. It works offline and requests no internet permission. Version 0.03 has version code 4 and package ID `com.buchiboom.gundamassembler`.
 
 **Browser**
 
 Download the repository ZIP, extract it and open **index.html** in Chrome or Edge. The file works by itself and can be copied to another device. No server or sign-in is required.
 
+- Open **Filters** and choose **Release date · Newest first** or **Release date · Oldest first** in the sort menu. The choice carries across Units, Tactics and Other. Cards with the same Japanese launch date keep their set and card order. Choose **Set order** to return to the default.
 - Choose **My sets** to filter the catalog and suggested Tactics by your collection.
 - Select **Full cards** beside Grid and List. On a phone, use the expand icon. Tap the card image or title to open the same details panel as Grid view. Tap the image in that panel to zoom. The circular arrows flip unit sheets to the artwork.
 - Use **+** to build a battle list. Open the list to set squad size, carriers and phases. Verify scenario-specific requirements and card targets before play.
@@ -47,6 +48,8 @@ Use Windows, PowerShell 7.4+, Python, JDK 17 on PATH with JAVA_HOME set, Android
 This rebuilds the web app and packages, aligns and signs a universal APK. The keystore and Windows-protected password remain outside Git under `%LOCALAPPDATA%\GundamAssembler\signing`. Preserve the original key and password for updates. The protected password is tied to the Windows account and machine. Only use `-CreateSigningKey` for a new, independent signing identity. An APK signed with another key cannot update this installation.
 
 ## Sources
+
+Japanese launch dates come from Bandai’s product listings for [ST01](https://bandai-hobby.net/item/01_7197/), [DX01](https://bandai-hobby.net/item/01_7198/), [EX01](https://bandai-hobby.net/item/01_7199/), [EX02](https://bandai-hobby.net/item/01_7200/) and [PA01](https://bandai-hobby.net/item/01_7201/).
 
 [Bandai card index](https://global.bandai-hobby.net/en-us/site/gundam-assemble/data/) · [Core Rulebook](https://global.bandai-hobby.net/en-us/site/gundam-assemble/rules-qa/rules/) · [PA01 downloads](https://global.bandai-hobby.net/en-us/site/gundam-assemble/data/enrich-gameplay/)
 

@@ -8,7 +8,7 @@ document.addEventListener('click',e=>{
  case 'mine':collection();break
  case 'onlyMine':useSets(!state.onlyMine);break
  case 'home':go(0);break
- case 'tab':tab=+id;trait=kind=order='';match=false;catalog();window.scrollTo(0,0);break
+ case 'tab':tab=+id;trait=kind='';if(!byRelease())order='';match=false;catalog();window.scrollTo(0,0);break
  case 'browse':go(+id);break
  case 'mobile':$('#side').classList.toggle('open');break
  case 'grid':case 'rows':case 'faces':state.mode=a;persist();catalog();break
