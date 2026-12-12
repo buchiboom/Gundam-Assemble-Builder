@@ -51,7 +51,7 @@ document.addEventListener('click',e=>{
  case 'keys':keyword();break
  case 'term':keyword(id);break
  case 'quick':{let t=dlg.querySelector('input');t.value=id;t.oninput();t.focus();t.select();break}
- case 'flip':{let photo=dlg.querySelector('.preview img');photo.src=photo.src===c.front?c.url:c.front;el.innerHTML=ic('copy')+(photo.src===c.front?'Show artwork':'Show unit sheet');break}
+ case 'flip':{let photo=dlg.querySelector('.preview img');photo.src=photo.src===c.front?c.url:c.front;el.innerHTML=ic('copy')+(photo.src===c.front?tr('Show artwork','ดูภาพ'):tr('Show unit sheet','ดูการ์ด Unit'));break}
  case 'zoom':zoom(el.src);break
  case 'zoompage':zoom(pages[lastPage-1][2]);break
  case 'pdf':download(blob(pdf),'Gundam-Assemble-Core-Rules-v1.3.pdf');break

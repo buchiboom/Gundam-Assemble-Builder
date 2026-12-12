@@ -8,10 +8,10 @@ const inScope=c=>!state.onlyMine||owned(c)
 const available=c=>inScope(c)&&c.id.startsWith($('#pack').value)
 function refreshSets(){
  const btn=$('#mine'),pack=$('#pack')
- btn.innerHTML=ic('other')+'My sets'+(state.owned.length?' <span>'+state.owned.length+'</span>':'')
+ btn.innerHTML=ic('other')+tr('My sets','ชุดของฉัน')+(state.owned.length?' <span>'+state.owned.length+'</span>':'')
  btn.classList.toggle('on',state.onlyMine)
  btn.setAttribute('aria-label','Manage my sets, '+state.owned.length+' selected')
- pack.options[0].text=state.onlyMine?'My sets':'All sets'
+ pack.options[0].text=state.onlyMine?tr('My sets','ชุดของฉัน'):tr('All sets','ทุกชุด')
  for(let opt of Array.from(pack.options).slice(1))opt.hidden=state.onlyMine&&!state.owned.includes(opt.value)
  $('#toggleMine').hidden=!state.owned.length
  $('#toggleMine').innerHTML=state.onlyMine?'Show all sets':'Owned only'
@@ -52,8 +52,8 @@ function startCatalog(){
 
 const phoneWidth=matchMedia('(max-width:760px)')
 function searchHint(){
- $('#q').placeholder=phoneWidth.matches?'Search cards':'Search name, ID, trait or effect…'
- $('#q').setAttribute('aria-label','Search by name, ID, trait or effect')
+ $('#q').placeholder=phoneWidth.matches?tr('Search cards','ค้นหาการ์ด'):tr('Search name, ID, trait or effect…','ค้นหาชื่อ รหัส Trait หรือเอฟเฟกต์…')
+ $('#q').setAttribute('aria-label',tr('Search by name, ID, trait or effect','ค้นหาชื่อ รหัส Trait หรือเอฟเฟกต์'))
 }
 phoneWidth.addEventListener('change',searchHint)
 searchHint()

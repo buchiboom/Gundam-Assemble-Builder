@@ -1,0 +1,24 @@
+
+#language{height:38px;min-width:48px;justify-content:center;border-radius:7px;border:1px solid #71839d;background:#213453;color:#fff;font-size:15px;font-weight:700;margin-left:-2vw}
+#language:hover,#language:focus-visible{color:var(--gold);border-color:var(--gold)}
+html[lang=th] body,.thaiPage{font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif}
+html[lang=th] :is(h1,h2,h3,.head,.toc button,.entry,.skill,.btn){line-height:1.55;letter-spacing:normal}
+html[lang=th] :is(.entry,.skill){line-height:1.85}
+html[lang=th] .skill p{margin-block:4px}
+.faces .skill{padding:10px 16px;background:white;color:#15243b;cursor:pointer}
+.thaiPage{background:#fff;color:#18293e;text-align:left;line-height:1.95;font-size:17px;padding:clamp(16px,4vw,36px);overflow-wrap:anywhere}
+.thaiPage h3{font-size:24px;color:#143b70}
+.thaiPage p{margin:14px 0}
+.thaiPage .term{padding:0 1px;display:inline;font:inherit;font-weight:600;color:#125197;background:transparent;text-decoration:underline;text-decoration-color:#9ab9db;text-underline-offset:3px;white-space:normal}
+.chapter{display:block;width:100%;text-align:left;color:#113e74;padding:10px 0;border-bottom:1px solid #dbe3ee;line-height:1.6}
+.original{padding:10px;color:#263b56;font-size:14px}
+@media(max-width:1050px){#language{margin:0}.top{gap:10px}}
+@media(max-width:760px){
+ .top{gap:4px}
+ #language{min-width:42px;height:40px;font-size:14px;padding:0 4px}
+ html[lang=th] .top nav button{line-height:1.45;font-size:13px;padding:0 6px}
+ html[lang=th] .title h1{font-size:25px}
+ .thaiPage{font-size:16px}
+}
+@media(max-width:460px){.brand svg{display:none}.top nav{gap:1px}.top .keybtn,.top nav button{padding:0 3px}}
+@media(max-width:375px){.brand div{display:none}.brand svg{display:block}.top nav{flex:1;justify-content:space-evenly}}

@@ -33,7 +33,7 @@ function note(c){return c.alt?'Transform from Zeong':c.k===0?c.tags[0]:c.k===1?[
 function addBtn(c,big=false){
  let n=count(c.id),remove=n&&!c.multi
  if(c.alt||c.k===2)return big?'<span class="tiny">Reference only</span>':mini('view','View reference','right',c.id,'icon')
- return b('toggle',big?(remove?'Remove':n?'Add another':'Add to list'):(n&&c.multi?n+'×':''),big?'btn primary':'add'+(n?' in':''),big&&remove?'minus':remove?'check':n?null:'plus',c.id,(remove?'Remove ':'Add ')+c.n+' '+c.id)
+ return b('toggle',big?(remove?tr('Remove','นำออก'):n?tr('Add another','เพิ่มอีกใบ'):tr('Add to list','เพิ่มในลิสต์')):(n&&c.multi?n+'×':''),big?'btn primary':'add'+(n?' in':''),big&&remove?'minus':remove?'check':n?null:'plus',c.id,(remove?'Remove ':'Add ')+c.n+' '+c.id)
 }
 const artwork=new Set()
 function wholeCard(c){
@@ -47,12 +47,13 @@ function wholeCard(c){
    ${mini('star',(marked?'Unfavorite ':'Favorite ')+c.n,'star',c.id,'icon'+(marked?' mark':''))}
    ${addBtn(c)}
   </div>
+  ${thai?cardText(c,true):''}
  </article>`
 }
 function tile(c){
  if(state.mode==='faces')return wholeCard(c)
  let n=count(c.id),mark=state.fav.includes(c.id)
- return `<article class="tile ${n?'picked':''}" data-a="view" data-id="${c.id}"><div class="art ${c.k===1?'portrait':''}"><img loading="lazy" src="${c.url}" alt="${esc(c.n)}"><span class="code">${c.id}</span></div>${mini('star',(mark?'Unfavorite ':'Favorite ')+c.n,'star',c.id,'star'+(mark?' mark':''))}<div class="meta"><div class="info"><button data-a="view" data-id="${c.id}">${esc(c.n)}</button><div class="sub">${esc(note(c))}</div></div>${addBtn(c)}</div>${!c.k?`<div class="stat">${['HP','VP','TL'].map((s,j)=>`<span>${ic(['heart','trophy','time'][j],14)} ${s} <b>${c[s]}</b></span>`).join('')}</div>`:c.k===1?`<div class="stat ${missing(c).length?'':'ok'}">${c.special?'Scenario · ':''}${missing(c).length?'Needs '+esc(missing(c)[0]):'Matches squad'}</div>`:''}</article>`
+ return `<article class="tile ${n?'picked':''}" data-a="view" data-id="${c.id}"><div class="art ${c.k===1?'portrait':''}"><img loading="lazy" src="${c.url}" alt="${esc(c.n)}"><span class="code">${c.id}</span></div>${mini('star',(mark?'Unfavorite ':'Favorite ')+c.n,'star',c.id,'star'+(mark?' mark':''))}<div class="meta"><div class="info"><button data-a="view" data-id="${c.id}">${esc(c.n)}</button><div class="sub">${esc(note(c))}</div></div>${addBtn(c)}</div>${!c.k?`<div class="stat">${['HP','VP','TL'].map((s,j)=>`<span>${ic(['heart','trophy','time'][j],14)} ${s} <b>${c[s]}</b></span>`).join('')}</div>`:c.k===1?`<div class="stat ${missing(c).length?'':'ok'}">${c.special?'Scenario · ':''}${missing(c).length?'Needs '+esc(missing(c)[0]):tr('Matches squad','ใช้กับ Squad นี้ได้')}</div>`:''}</article>`
 }
 function blob(url){let [type,raw]=url.split(',');return URL.createObjectURL(new Blob([Uint8Array.from(atob(raw),s=>s.charCodeAt(0))],{type:type.slice(5,-7)}))}
 CARDS.forEach(c=>{if(c.sheet){c.front=blob(c.sheet);delete c.sheet}c.url=blob(c.art);delete c.art})
@@ -63,14 +64,14 @@ function catalog(){
  for(let e of $$('.seg button')){let active=state.mode===e.dataset.a;e.classList.toggle('on',active);e.setAttribute('aria-pressed',active)}
  $('#filters').classList.toggle('on',!!(filtering||trait||kind||order||match))
  let tags=uniq(CARDS.filter(c=>c.k===tab&&available(c)).flatMap(c=>c.tags)).sort()
- $('#options').innerHTML=(filtering?select('Trait','trait',[['','All traits'],...tags.map(v=>[v,v])],trait)+(tab===1?select('Type','kind',[['','All types'],...['Attack','Command','Response'].map(v=>[v,v])],kind):'')+select('Sort','sort',[['','Set order'],['name','Name A–Z'],...(!tab?[['HP','Highest HP'],['VP','Highest VP'],['TL','Lowest TL']]:[])],order):'')+(tab===1?b('match','Matches squad',match?'btn on':'btn',match?'check':'filter')+b('suggest','Suggest tactics','btn','spark'):'')
+ $('#options').innerHTML=(filtering?select('Trait','trait',[['','All traits'],...tags.map(v=>[v,v])],trait)+(tab===1?select('Type','kind',[['','All types'],...['Attack','Command','Response'].map(v=>[v,v])],kind):'')+select('Sort','sort',[['','Set order'],['name','Name A–Z'],...(!tab?[['HP','Highest HP'],['VP','Highest VP'],['TL','Lowest TL']]:[])],order):'')+(tab===1?b('match',tr('Matches squad','ใช้กับ Squad นี้ได้'),match?'btn on':'btn',match?'check':'filter')+b('suggest',tr('Suggest tactics','แนะนำ Tactics'),'btn','spark'):'')
  draw()
 }
 function draw(){
  let words=norm($('#q').value).split(/\s+/),pack=$('#pack').value
  let g=CARDS.filter(c=>c.k===tab&&available(c)&&(!stars||state.fav.includes(c.id))&&(!trait||c.tags.includes(trait))&&(!kind||c.Effect===kind)&&(!match||!missing(c).length)&&words.every(w=>c.search.includes(w)))
  if(order)g.sort((a,b)=>order==='name'?a.n.localeCompare(b.n):order==='TL'?(+a.TL||100)-(+b.TL||100):+b[order]-a[order])
- $('#results').innerHTML=((trait||kind||order||stars||pack||words.join('')||match)?`<div class="row tiny" style="margin-bottom:12px">${g.length} results ${b('reset','Clear filters','blue','x')}</div>`:'')+(g.length?`<div class="${state.mode}" data-category="${tab}">${g.map(tile).join('')}</div>`:`<div class="sheet stack"><h3>No matching ${types[tab].toLowerCase()} cards</h3><p>${stars?'Star cards to save them here.':state.onlyMine?'Try another tab or browse all sets.':'Try another tab or clear your filters.'}</p>${state.onlyMine?b('onlyMine','Show all sets','btn'):b('reset','Show all in this tab','btn')}</div>`)
+ $('#results').innerHTML=((trait||kind||order||stars||pack||words.join('')||match)?`<div class="row tiny" style="margin-bottom:12px">${g.length} ${tr("results","รายการ")} ${b('reset',tr('Clear filters','ล้างตัวกรอง'),'blue','x')}</div>`:'')+(g.length?`<div class="${state.mode}" data-category="${tab}">${g.map(tile).join('')}</div>`:`<div class="sheet stack"><h3>No matching ${types[tab].toLowerCase()} cards</h3><p>${stars?'Star cards to save them here.':state.onlyMine?'Try another tab or browse all sets.':'Try another tab or clear your filters.'}</p>${state.onlyMine?b('onlyMine','Show all sets','btn'):b('reset','Show all in this tab','btn')}</div>`)
 }
 function reset(){trait=kind=order=$('#q').value=$('#pack').value='';match=stars=filtering=false;catalog()}
 function go(k){tab=k;$('#side').classList.remove('open');reset();window.scrollTo(0,0)}

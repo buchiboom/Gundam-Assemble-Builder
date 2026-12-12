@@ -1,10 +1,18 @@
-# Gundam Assembler v0.01
+# Gundam Assembler v0.02
+
+**[Download the Android APK · v0.02](https://github.com/buchiboom/Gundam-Assemble-Builder/releases/download/v0.02/Gundam-Assembler-v0.02.apk)**
 
 An offline, personal reference for the English edition of Gundam Assemble. The December 2026 snapshot includes 116 cards and the 59-page Core Rulebook v1.3.
 
+## English and Thai
+
+Tap **ไทย** in the header for Thai card effects, Critical text, keyword definitions and rulebook pages. Tap **EN** to switch back. The app remembers the choice locally. Search in either language. Full cards show the translation below each image. In Grid or List, open a card to read its translation.
+
+The Thai text is an unofficial reading aid. Names, keywords, the original images and the downloadable PDF stay in English. In the Thai reader, the original illustrated page follows the translation. Use the English source for rulings. The battle list editor remains in English.
+
 ## Open the app
 
-**Android** — Download [Gundam Assembler v0.01](releases/Gundam-Assembler-v0.01.apk) and open the APK on an Android device. The app requires Android 8.0 or later and a modern Android System WebView. It works offline and requests no internet permission. Version 0.01 has version code 1 and package ID `com.buchiboom.gundamassembler`.
+**Android** — Open the downloaded APK on your phone. If you have v0.01, choose **Update** to keep your saved lists. The app requires Android 8.0 or later and a modern Android System WebView. It works offline and requests no internet permission. Version 0.02 has version code 3 and package ID `com.buchiboom.gundamassembler`.
 
 **Browser**
 
