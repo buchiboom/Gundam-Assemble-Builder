@@ -11,7 +11,8 @@ document.addEventListener('click',e=>{
  case 'tab':tab=+id;trait=kind='';if(!byRelease())order='';match=false;catalog();window.scrollTo(0,0);break
  case 'browse':go(+id);break
  case 'mobile':$('#side').classList.toggle('open');break
- case 'grid':case 'rows':case 'faces':state.mode=a;persist();catalog();break
+ case 'scale':setScale(+id);break
+ case 'grid':case 'rows':case 'details':case 'faces':state.mode=a;persist();catalog();break
  case 'stars':startCatalog();stars=!stars;catalog();break
  case 'star':state.fav=state.fav.includes(id)?state.fav.filter(v=>v!==id):[...state.fav,id];persist();draw();break
  case 'filter':startCatalog();filtering=!filtering;catalog();break

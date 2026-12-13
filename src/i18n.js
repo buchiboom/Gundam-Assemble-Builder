@@ -10,10 +10,15 @@ function languageLabels(){
  document.documentElement.lang=tr('en','th')
  const button=$('#language')
  button.textContent=tr('ไทย','EN')
+ const detailButton=$('.seg [data-a=details]')
+ detailButton.title=tr('Compact details with abilities','รายการย่อพร้อมความสามารถ')
+ detailButton.setAttribute('aria-label',detailButton.title)
  button.setAttribute('aria-label',tr('Switch to Thai / ไทย','เปลี่ยนเป็นภาษาอังกฤษ / English'))
  for(const [selector,en,th] of [
   ['nav .here','Card index','การ์ด'],['nav [data-a=saved]','Saved lists','ลิสต์'],['nav [data-a=book]','Rulebook','กติกา'],
   ['h1','Card index','ดัชนีการ์ด'],['#fav span','Favorites','รายการโปรด'],['#filters span','Filters','ตัวกรอง'],
+  ['.seg [data-a=grid] span','Grid','ตาราง'],['.seg [data-a=rows] span','List','รายการ'],
+  ['.seg [data-a=details] span','Details','รายละเอียด'],
   ['.seg [data-a=faces] span','Full cards','การ์ดเต็มใบ']
  ])$(selector).lastChild.textContent=tr(en,th)
 

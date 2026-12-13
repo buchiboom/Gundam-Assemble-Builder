@@ -205,3 +205,76 @@ body:has(aside.open) #float{display:none}
 @media(max-width:760px) and (max-height:740px){
  body:has(.faces[data-category="1"]) .pin{position:relative;top:auto}
 }
+
+/* Card index views */
+#scaleBar,#scaleBar>div,.summaryLine{display:flex;align-items:center}
+#scaleBar{margin:0 0 14px;gap:12px;justify-content:flex-end;color:#344761;font-weight:600}
+#scaleBar>div{background:white;border:1px solid var(--line);padding:3px;border-radius:9px;gap:2px}
+#scaleBar button{flex:1 0 auto;min-height:32px;padding:0 13px;border-radius:6px;font-size:14px;font-variant-numeric:tabular-nums}
+#scaleBar button[aria-pressed=true]{background:var(--blue);color:white}
+.faces .facePhoto{width:var(--photo-width,100%);align-self:center;overflow:hidden;border-radius:6px}
+.details{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.details .tile{padding:12px 15px}
+.summaryLine{gap:10px}
+.summaryLine .info button{font-size:23px;line-height:1.1;overflow-wrap:anywhere}
+.summaryLine .sub,.summaryLine .hint{color:#415673;font-size:13px;margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
+.summaryLine .hint{color:#324969}
+.summaryPic{width:92px;flex:none}
+.summaryPic img{width:100%;aspect-ratio:800/567;object-fit:contain;border-radius:5px}
+.details[data-category="1"] .summaryPic{width:50px}
+.details[data-category="1"] .summaryPic img{aspect-ratio:745/1042}
+.summaryLine .icon,.summaryLine .add{width:40px;height:40px;flex:none}
+.summaryLine .mark{color:#a86200;background:#fff2c3}
+.summaryLine .mark svg{fill:var(--gold)}
+.abilities{margin-top:9px}
+.abilities .skill,html[lang=th] .abilities .skill{line-height:1.6;font-size:15px;padding:7px 0 0}
+.abilities .skill+.skill{margin-top:7px}
+.abilities .skill h3,.abilities .skill p,.abilities .skill .tiny{display:inline;margin:0}
+.abilities .skill h3{font:700 15px/1.5 Inter,Arial,sans-serif;color:#102e53;margin-right:6px}
+.abilities .skill .tiny{font-size:12px;letter-spacing:.02em;margin-right:6px}
+.abilities .skill .tiny .term{padding:2px 4px}
+.abilities .skill p+p{margin-left:6px}
+.abilities .skill p b{color:#9b3b11;font-size:13px}
+.abilities .term{display:inline;font-size:inherit;padding:0 2px}
+.abilities .skill p .term:not(:hover,:focus-visible){background:transparent;color:#0a427a;font-weight:600;text-decoration-color:#92b0d4}
+@media(min-width:521px) and (max-width:1250px){
+ .title .seg button span{display:none}
+ .title .seg button{width:36px;padding:0}
+}
+@media(min-width:1251px) and (max-width:1399px){
+ .title .seg :is([data-a="rows"],[data-a="grid"]) span{display:none}
+}
+@media(max-width:760px){
+ .details .tile{padding:10px}
+ .summaryLine{gap:6px}
+ .summaryLine .info button{font-size:21px}
+ .summaryLine .sub,.summaryLine .hint{font-size:12px}
+ .summaryPic{width:72px}
+ .details[data-category="1"] .summaryPic{width:44px}
+ .summaryLine .icon,.summaryLine .add{height:40px;width:38px}
+ #scaleBar{justify-content:space-between;gap:6px;margin-bottom:10px;font-size:13px}
+ #scaleBar button{padding:0 9px;min-height:36px;font-size:13px}
+}
+@media(max-width:520px){
+ .row.title{display:grid;grid-template-columns:1fr auto auto;gap:8px 6px}
+ .title .modes{display:contents}
+ .title .modes>button{padding:0 11px;font-size:13px}
+ .title .modes .seg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.24fr 1.4fr;height:44px}
+ .title .modes .seg button{width:auto;min-width:0;gap:5px;font-size:13px}
+ .title .modes .seg button span{display:inline;white-space:nowrap}
+ .title .seg svg{width:16px;height:16px}
+ .title .modes #fav{width:auto}
+ .title .modes #fav span{display:inline}
+ .title .modes #mine>span{display:inline}
+}
+@media(max-width:409px){
+ .title .modes #fav span,html[lang=th] .title .modes .seg button svg{display:none}
+ html[lang=th] .title .modes .seg{grid-template-columns:1fr 1fr 1.25fr 1.25fr}
+}
+@media(max-width:369px){
+ .title .modes .seg button svg{display:none}
+ .title .modes .seg button{font-size:12px}
+ #scaleBar button{font-size:12px;padding:0 6px}
+ .summaryPic{width:56px}
+ .summaryLine{gap:4px}
+}

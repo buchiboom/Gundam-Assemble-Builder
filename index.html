@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gundam Assembler v0.03</title>
+<title>Gundam Assembler v0.05</title>
 <style>@font-face {
   font-family: 'Barlow Condensed';
   font-style: normal;
@@ -493,6 +493,79 @@ body:has(aside.open) #float{display:none}
  body:has(.faces[data-category="1"]) .pin{position:relative;top:auto}
 }
 
+/* Card index views */
+#scaleBar,#scaleBar>div,.summaryLine{display:flex;align-items:center}
+#scaleBar{margin:0 0 14px;gap:12px;justify-content:flex-end;color:#344761;font-weight:600}
+#scaleBar>div{background:white;border:1px solid var(--line);padding:3px;border-radius:9px;gap:2px}
+#scaleBar button{flex:1 0 auto;min-height:32px;padding:0 13px;border-radius:6px;font-size:14px;font-variant-numeric:tabular-nums}
+#scaleBar button[aria-pressed=true]{background:var(--blue);color:white}
+.faces .facePhoto{width:var(--photo-width,100%);align-self:center;overflow:hidden;border-radius:6px}
+.details{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.details .tile{padding:12px 15px}
+.summaryLine{gap:10px}
+.summaryLine .info button{font-size:23px;line-height:1.1;overflow-wrap:anywhere}
+.summaryLine .sub,.summaryLine .hint{color:#415673;font-size:13px;margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
+.summaryLine .hint{color:#324969}
+.summaryPic{width:92px;flex:none}
+.summaryPic img{width:100%;aspect-ratio:800/567;object-fit:contain;border-radius:5px}
+.details[data-category="1"] .summaryPic{width:50px}
+.details[data-category="1"] .summaryPic img{aspect-ratio:745/1042}
+.summaryLine .icon,.summaryLine .add{width:40px;height:40px;flex:none}
+.summaryLine .mark{color:#a86200;background:#fff2c3}
+.summaryLine .mark svg{fill:var(--gold)}
+.abilities{margin-top:9px}
+.abilities .skill,html[lang=th] .abilities .skill{line-height:1.6;font-size:15px;padding:7px 0 0}
+.abilities .skill+.skill{margin-top:7px}
+.abilities .skill h3,.abilities .skill p,.abilities .skill .tiny{display:inline;margin:0}
+.abilities .skill h3{font:700 15px/1.5 Inter,Arial,sans-serif;color:#102e53;margin-right:6px}
+.abilities .skill .tiny{font-size:12px;letter-spacing:.02em;margin-right:6px}
+.abilities .skill .tiny .term{padding:2px 4px}
+.abilities .skill p+p{margin-left:6px}
+.abilities .skill p b{color:#9b3b11;font-size:13px}
+.abilities .term{display:inline;font-size:inherit;padding:0 2px}
+.abilities .skill p .term:not(:hover,:focus-visible){background:transparent;color:#0a427a;font-weight:600;text-decoration-color:#92b0d4}
+@media(min-width:521px) and (max-width:1250px){
+ .title .seg button span{display:none}
+ .title .seg button{width:36px;padding:0}
+}
+@media(min-width:1251px) and (max-width:1399px){
+ .title .seg :is([data-a="rows"],[data-a="grid"]) span{display:none}
+}
+@media(max-width:760px){
+ .details .tile{padding:10px}
+ .summaryLine{gap:6px}
+ .summaryLine .info button{font-size:21px}
+ .summaryLine .sub,.summaryLine .hint{font-size:12px}
+ .summaryPic{width:72px}
+ .details[data-category="1"] .summaryPic{width:44px}
+ .summaryLine .icon,.summaryLine .add{height:40px;width:38px}
+ #scaleBar{justify-content:space-between;gap:6px;margin-bottom:10px;font-size:13px}
+ #scaleBar button{padding:0 9px;min-height:36px;font-size:13px}
+}
+@media(max-width:520px){
+ .row.title{display:grid;grid-template-columns:1fr auto auto;gap:8px 6px}
+ .title .modes{display:contents}
+ .title .modes>button{padding:0 11px;font-size:13px}
+ .title .modes .seg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1.24fr 1.4fr;height:44px}
+ .title .modes .seg button{width:auto;min-width:0;gap:5px;font-size:13px}
+ .title .modes .seg button span{display:inline;white-space:nowrap}
+ .title .seg svg{width:16px;height:16px}
+ .title .modes #fav{width:auto}
+ .title .modes #fav span{display:inline}
+ .title .modes #mine>span{display:inline}
+}
+@media(max-width:409px){
+ .title .modes #fav span,html[lang=th] .title .modes .seg button svg{display:none}
+ html[lang=th] .title .modes .seg{grid-template-columns:1fr 1fr 1.25fr 1.25fr}
+}
+@media(max-width:369px){
+ .title .modes .seg button svg{display:none}
+ .title .modes .seg button{font-size:12px}
+ #scaleBar button{font-size:12px;padding:0 6px}
+ .summaryPic{width:56px}
+ .summaryLine{gap:4px}
+}
+
 #language{height:38px;min-width:48px;justify-content:center;border-radius:7px;border:1px solid #71839d;background:#213453;color:#fff;font-size:15px;font-weight:700;margin-left:-2vw}
 #language:hover,#language:focus-visible{color:var(--gold);border-color:var(--gold)}
 html[lang=th] body,.thaiPage{font-family:Inter,"Noto Sans Thai",Tahoma,sans-serif}
@@ -524,13 +597,13 @@ html[lang=th] .skill p{margin-block:4px}
 <button type="button" id="language" aria-label="Language / ภาษา" title="English / ไทย">ไทย</button></div></header>
 <main class="wrap">
 <section id="catalog">
-<div class="row title"><h1>Card index</h1><div class="flex modes"><button id="mine" data-a="mine"></button><button data-a="stars" aria-label="Favorites" id="fav"><i data-i="star"></i><span>Favorites</span></button><div class="seg" role="group" aria-label="Card index view"><button data-a="grid" aria-label="Card grid" title="Card grid"><i data-i="grid"></i></button><button data-a="rows" aria-label="Compact list" title="Compact list"><i data-i="list"></i></button><button data-a="faces" title="Full cards" aria-label="Full cards"><i data-i="expand"></i><span>Full cards</span></button></div></div></div>
+<div class="row title"><h1>Card index</h1><div class="flex modes"><button id="mine" data-a="mine"></button><button data-a="stars" aria-label="Favorites" id="fav"><i data-i="star"></i><span>Favorites</span></button><div class="seg" role="group" aria-label="Card index view"><button data-a="grid" aria-label="Card grid" title="Card grid"><i data-i="grid"></i><span>Grid</span></button><button data-a="rows" aria-label="Compact list" title="Compact list"><i data-i="list"></i><span>List</span></button><button data-a="details" title="Compact details with abilities" aria-label="Compact details with abilities"><i data-i="details"></i><span>Details</span></button><button data-a="faces" title="Full cards" aria-label="Full cards"><i data-i="expand"></i><span>Full cards</span></button></div></div></div>
 <div class="pin"><div id="tabs"></div>
 <div class="tools"><label class="search"><i data-i="search"></i><input type="search" id="q" placeholder="Search name, ID, trait or effect…" aria-label="Search cards"><kbd>/</kbd></label><select id="pack" aria-label="Product"><option value="">All sets</option><option value="ST01">ST01 · Starter</option><option value="DX01">DX01 · Deluxe</option><option value="EX01">EX01 · Expansion</option><option value="EX02">EX02 · Expansion</option><option value="PA01">PA01 · Paint</option></select>
 <button data-a="filter" id="filters" aria-label="Filters"><i data-i="filter"></i><span>Filters</span></button></div>
 </div><div class="under"><button id="toggleMine" class="btn" data-a="onlyMine" hidden></button><div id="options"></div>
-</div><div id="results"></div>
-<footer><strong>Gundam Assembler v0.03</strong><br>Personal fan reference · English cards and rules © BANDAI SPIRITS · © SUNRISE · © SUNRISE / MBS<br><a href="https://global.bandai-hobby.net/en-us/site/gundam-assemble/data/" target="_blank" rel="noopener">Card data</a> &nbsp; / &nbsp; <a href="https://global.bandai-hobby.net/en-us/site/gundam-assemble/rules-qa/" target="_blank" rel="noopener">Rules & FAQ</a> &nbsp; / &nbsp; 13 Dec 2026</footer>
+</div><div id="scaleBar" hidden></div><div id="results"></div>
+<footer><strong>Gundam Assembler v0.05</strong><br>Personal fan reference · English cards and rules © BANDAI SPIRITS · © SUNRISE · © SUNRISE / MBS<br><a href="https://global.bandai-hobby.net/en-us/site/gundam-assemble/data/" target="_blank" rel="noopener">Card data</a> &nbsp; / &nbsp; <a href="https://global.bandai-hobby.net/en-us/site/gundam-assemble/rules-qa/" target="_blank" rel="noopener">Rules & FAQ</a> &nbsp; / &nbsp; 13 Dec 2026</footer>
 </section>
 <aside id="side"></aside></main>
 <button id="float" data-a="mobile"></button>
@@ -1334,7 +1407,7 @@ const CARDS=[{"id": "DX01-U12", "n": "Musai", "tags": ["Light Cruiser", "Zeon", 
 ;
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const paths={expand:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M8 7h8v10H8z',turnCard:'M3 11a9 9 0 0 1 15-6l3 3m0-5v5h-5M21 13a9 9 0 0 1-15 6l-3-3m0 5v-5h5',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',folder:'M3 5h7l2 3h9v12H3z M3 11h18',book:'M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',bolt:'M14 2 4 14h7l-1 8 10-13h-7z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',star:'M12 2l3 6.5 7 1-5 5 1.3 7L12 18l-6.3 3.5 1.3-7-5-5 7-1z',filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',plus:'M12 5v14M5 12h14',x:'M5 5l14 14M5 19 19 5',minus:'M5 12h14',check:'M4 12l5 5L20 6',save:'M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8',edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',stack:'M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',unit:'M2 4l10 6L22 4l-4 9-6 3-6-3zM6 16l6 4 6-4M12 4v2',tactic:'M8 5h12v16H8zM4 17 2 3l12-2M11 13l3-3 3 3-3 3z',other:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',heart:'M12 21C9 18 2 13 2 8a5.5 5.5 0 0 1 10-3A5.5 5.5 0 0 1 22 8c0 5-7 10-10 13z',trophy:'M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 16v5m-5 0h10',time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',more:'M4 12h1m6 0h1m6 0h1',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',down:'M12 3v12l-5-5m5 5 5-5M4 17v4h16v-4',trash:'M3 6h18M9 3h6M5 6l2 15h10l2-15M10 10v7m4-7v7',copy:'M9 9h12v12H9zM5 15H3V3h12v2',spark:'M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M19 2v6m-3-3h6'};
+const paths={details:'M3 4h7v7H3zM14 5h7M14 10h7M3 15h18M3 20h13',expand:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M8 7h8v10H8z',turnCard:'M3 11a9 9 0 0 1 15-6l3 3m0-5v5h-5M21 13a9 9 0 0 1-15 6l-3-3m0 5v-5h5',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',folder:'M3 5h7l2 3h9v12H3z M3 11h18',book:'M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',bolt:'M14 2 4 14h7l-1 8 10-13h-7z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',star:'M12 2l3 6.5 7 1-5 5 1.3 7L12 18l-6.3 3.5 1.3-7-5-5 7-1z',filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',plus:'M12 5v14M5 12h14',x:'M5 5l14 14M5 19 19 5',minus:'M5 12h14',check:'M4 12l5 5L20 6',save:'M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8',edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',stack:'M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',unit:'M2 4l10 6L22 4l-4 9-6 3-6-3zM6 16l6 4 6-4M12 4v2',tactic:'M8 5h12v16H8zM4 17 2 3l12-2M11 13l3-3 3 3-3 3z',other:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',heart:'M12 21C9 18 2 13 2 8a5.5 5.5 0 0 1 10-3A5.5 5.5 0 0 1 22 8c0 5-7 10-10 13z',trophy:'M6 3h12v5c0 10-12 10-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 16v5m-5 0h10',time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',more:'M4 12h1m6 0h1m6 0h1',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',down:'M12 3v12l-5-5m5 5 5-5M4 17v4h16v-4',trash:'M3 6h18M9 3h6M5 6l2 15h10l2-15M10 10v7m4-7v7',copy:'M9 9h12v12H9zM5 15H3V3h12v2',spark:'M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M19 2v6m-3-3h6'};
 function ic(n,s=18){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${n==='more'?4:1.9}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[n]}"/></svg>`}
 $$('i[data-i]').forEach(i=>i.innerHTML=ic(i.dataset.i))
 const b=(a,t,cl='',iv='',id='',title='')=>`<button data-a="${a}" data-id="${esc(id)}" class="${cl}" ${title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':''}>${iv?ic(iv):''}${t}</button>`;
@@ -1369,6 +1442,41 @@ function addBtn(c,big=false){
  if(c.alt||c.k===2)return big?'<span class="tiny">Reference only</span>':mini('view','View reference','right',c.id,'icon')
  return b('toggle',big?(remove?tr('Remove','นำออก'):n?tr('Add another','เพิ่มอีกใบ'):tr('Add to list','เพิ่มในลิสต์')):(n&&c.multi?n+'×':''),big?'btn primary':'add'+(n?' in':''),big&&remove?'minus':remove?'check':n?null:'plus',c.id,(remove?'Remove ':'Add ')+c.n+' '+c.id)
 }
+// A missing or unrecognized preference always uses the original, full-width layout.
+const scales=[50,70,85,100]
+const scaleForTab=()=>scales.includes(state.cardScale?.[tab])?state.cardScale[tab]:100
+function renderScale(){
+ const bar=$('#scaleBar')
+ bar.hidden=state.mode!=='faces'
+ if(bar.hidden)return
+ const current=scaleForTab()
+ const label=tr('Image size','ขนาดภาพ')
+ bar.innerHTML=`<span>${label}</span><div role="group" aria-label="${label} · ${types[tab]}">${scales.map(size=>
+  `<button type="button" data-a="scale" data-id="${size}" aria-pressed="${size===current}">${size===100?tr('Fit width','เต็มความกว้าง'):size+'%'}</button>`
+ ).join('')}</div>`
+}
+function setScale(size){
+ if(!scales.includes(size))return
+ state.cardScale={...state.cardScale,[tab]:size}
+ persist()
+ $$('#scaleBar button').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.id===size))
+ $('.faces')?.style.setProperty('--photo-width',size+'%')
+}
+function detailRow(c){
+ const marked=state.fav.includes(c.id), needs=missing(c)
+ const stats=['HP','VP','TL'].filter(k=>c[k]).map(k=>k+' '+c[k]).join(' · ')
+ const meta=[c.id,stats||c.Effect||note(c)].filter(Boolean).join(' · ')
+ const hint=c.k===1?[c.special?'Scenario':'',needs.length?tr('Needs ','ต้องมี ')+needs.join(', '):c.tags.join(' · ')].filter(Boolean).join(' · '):''
+ return `<article class="tile ${count(c.id)?'picked':''}" data-a="view" data-id="${c.id}">
+  <div class="summaryLine">
+   <button class="summaryPic" data-a="view" data-id="${c.id}" aria-label="${esc(c.n)} ${c.id}"><img alt="" loading="lazy" src="${c.url}"></button>
+   <div class="info"><button data-a="view" data-id="${c.id}">${esc(c.n)}</button><div class="sub">${esc(meta)}</div>${hint?`<div class="hint">${esc(hint)}</div>`:''}</div>
+   ${mini('star',(marked?'Unfavorite ':'Favorite ')+c.n,'star',c.id,'icon'+(marked?' mark':''))}
+   ${addBtn(c)}
+  </div>
+  <div class="abilities">${cardText(c,true)}</div>
+ </article>`
+}
 const artwork=new Set()
 function wholeCard(c){
  const art=artwork.has(c.id),marked=state.fav.includes(c.id),needs=missing(c),n=count(c.id)
@@ -1386,6 +1494,7 @@ function wholeCard(c){
 }
 function tile(c){
  if(state.mode==='faces')return wholeCard(c)
+ if(state.mode==='details')return detailRow(c)
  let n=count(c.id),mark=state.fav.includes(c.id)
  return `<article class="tile ${n?'picked':''}" data-a="view" data-id="${c.id}"><div class="art ${c.k===1?'portrait':''}"><img loading="lazy" src="${c.url}" alt="${esc(c.n)}"><span class="code">${c.id}</span></div>${mini('star',(mark?'Unfavorite ':'Favorite ')+c.n,'star',c.id,'star'+(mark?' mark':''))}<div class="meta"><div class="info"><button data-a="view" data-id="${c.id}">${esc(c.n)}</button><div class="sub">${esc(note(c))}</div></div>${addBtn(c)}</div>${!c.k?`<div class="stat">${['HP','VP','TL'].map((s,j)=>`<span>${ic(['heart','trophy','time'][j],14)} ${s} <b>${c[s]}</b></span>`).join('')}</div>`:c.k===1?`<div class="stat ${missing(c).length?'':'ok'}">${c.special?'Scenario · ':''}${missing(c).length?'Needs '+esc(missing(c)[0]):tr('Matches squad','ใช้กับ Squad นี้ได้')}</div>`:''}</article>`
 }
@@ -1423,6 +1532,7 @@ function cardResults(cards){
 }
 function catalog(){
  refreshSets()
+ renderScale()
  $('#tabs').innerHTML=types.map((t,j)=>b('tab',`${t}<span class="num">${CARDS.filter(c=>c.k===j&&available(c)).length}</span>`,tab===j?'sel':'',icons[j],j)).join('')
  $('#fav').classList.toggle('on',stars)
  for(let e of $$('.seg button')){let active=state.mode===e.dataset.a;e.classList.toggle('on',active);e.setAttribute('aria-pressed',active)}
@@ -1439,7 +1549,7 @@ function draw(){
  let words=norm($('#q').value).split(/\s+/),pack=$('#pack').value
  let g=CARDS.filter(c=>c.k===tab&&available(c)&&(!stars||state.fav.includes(c.id))&&(!trait||c.tags.includes(trait))&&(!kind||c.Effect===kind)&&(!match||!missing(c).length)&&words.every(w=>c.search.includes(w)))
  if(order)g.sort(compareCards)
- $('#results').innerHTML=((trait||kind||order||stars||pack||words.join('')||match)?`<div class="row tiny" style="margin-bottom:12px">${g.length} ${tr("results","รายการ")} ${b('reset',tr('Clear filters','ล้างตัวกรอง'),'blue','x')}</div>`:'')+(g.length?`<div class="${state.mode}" data-category="${tab}">${cardResults(g)}</div>`:`<div class="sheet stack"><h3>No matching ${types[tab].toLowerCase()} cards</h3><p>${stars?'Star cards to save them here.':state.onlyMine?'Try another tab or browse all sets.':'Try another tab or clear your filters.'}</p>${state.onlyMine?b('onlyMine','Show all sets','btn'):b('reset','Show all in this tab','btn')}</div>`)
+ $('#results').innerHTML=((trait||kind||order||stars||pack||words.join('')||match)?`<div class="row tiny" style="margin-bottom:12px">${g.length} ${tr("results","รายการ")} ${b('reset',tr('Clear filters','ล้างตัวกรอง'),'blue','x')}</div>`:'')+(g.length?`<div class="${state.mode}" data-category="${tab}"${state.mode==='faces'?` style="--photo-width:${scaleForTab()}%"`:''}>${cardResults(g)}</div>`:`<div class="sheet stack"><h3>No matching ${types[tab].toLowerCase()} cards</h3><p>${stars?'Star cards to save them here.':state.onlyMine?'Try another tab or browse all sets.':'Try another tab or clear your filters.'}</p>${state.onlyMine?b('onlyMine','Show all sets','btn'):b('reset','Show all in this tab','btn')}</div>`)
 }
 function reset(){trait=kind=order=$('#q').value=$('#pack').value='';match=stars=filtering=false;catalog()}
 function go(k){tab=k;$('#side').classList.remove('open');reset();window.scrollTo(0,0)}
@@ -1459,10 +1569,15 @@ function languageLabels(){
  document.documentElement.lang=tr('en','th')
  const button=$('#language')
  button.textContent=tr('ไทย','EN')
+ const detailButton=$('.seg [data-a=details]')
+ detailButton.title=tr('Compact details with abilities','รายการย่อพร้อมความสามารถ')
+ detailButton.setAttribute('aria-label',detailButton.title)
  button.setAttribute('aria-label',tr('Switch to Thai / ไทย','เปลี่ยนเป็นภาษาอังกฤษ / English'))
  for(const [selector,en,th] of [
   ['nav .here','Card index','การ์ด'],['nav [data-a=saved]','Saved lists','ลิสต์'],['nav [data-a=book]','Rulebook','กติกา'],
   ['h1','Card index','ดัชนีการ์ด'],['#fav span','Favorites','รายการโปรด'],['#filters span','Filters','ตัวกรอง'],
+  ['.seg [data-a=grid] span','Grid','ตาราง'],['.seg [data-a=rows] span','List','รายการ'],
+  ['.seg [data-a=details] span','Details','รายละเอียด'],
   ['.seg [data-a=faces] span','Full cards','การ์ดเต็มใบ']
  ])$(selector).lastChild.textContent=tr(en,th)
 
@@ -1759,7 +1874,8 @@ document.addEventListener('click',e=>{
  case 'tab':tab=+id;trait=kind='';if(!byRelease())order='';match=false;catalog();window.scrollTo(0,0);break
  case 'browse':go(+id);break
  case 'mobile':$('#side').classList.toggle('open');break
- case 'grid':case 'rows':case 'faces':state.mode=a;persist();catalog();break
+ case 'scale':setScale(+id);break
+ case 'grid':case 'rows':case 'details':case 'faces':state.mode=a;persist();catalog();break
  case 'stars':startCatalog();stars=!stars;catalog();break
  case 'star':state.fav=state.fav.includes(id)?state.fav.filter(v=>v!==id):[...state.fav,id];persist();draw();break
  case 'filter':startCatalog();filtering=!filtering;catalog();break

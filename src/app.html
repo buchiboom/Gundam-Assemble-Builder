@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gundam Assembler v0.03</title>
+<title>Gundam Assembler v0.05</title>
 <style>/*fonts*/
 /*css*/</style></head>
 <body>
@@ -10,13 +10,13 @@
 <button type="button" id="language" aria-label="Language / ภาษา" title="English / ไทย">ไทย</button></div></header>
 <main class="wrap">
 <section id="catalog">
-<div class="row title"><h1>Card index</h1><div class="flex modes"><button id="mine" data-a="mine"></button><button data-a="stars" aria-label="Favorites" id="fav"><i data-i="star"></i><span>Favorites</span></button><div class="seg" role="group" aria-label="Card index view"><button data-a="grid" aria-label="Card grid" title="Card grid"><i data-i="grid"></i></button><button data-a="rows" aria-label="Compact list" title="Compact list"><i data-i="list"></i></button><button data-a="faces" title="Full cards" aria-label="Full cards"><i data-i="expand"></i><span>Full cards</span></button></div></div></div>
+<div class="row title"><h1>Card index</h1><div class="flex modes"><button id="mine" data-a="mine"></button><button data-a="stars" aria-label="Favorites" id="fav"><i data-i="star"></i><span>Favorites</span></button><div class="seg" role="group" aria-label="Card index view"><button data-a="grid" aria-label="Card grid" title="Card grid"><i data-i="grid"></i><span>Grid</span></button><button data-a="rows" aria-label="Compact list" title="Compact list"><i data-i="list"></i><span>List</span></button><button data-a="details" title="Compact details with abilities" aria-label="Compact details with abilities"><i data-i="details"></i><span>Details</span></button><button data-a="faces" title="Full cards" aria-label="Full cards"><i data-i="expand"></i><span>Full cards</span></button></div></div></div>
 <div class="pin"><div id="tabs"></div>
 <div class="tools"><label class="search"><i data-i="search"></i><input type="search" id="q" placeholder="Search name, ID, trait or effect…" aria-label="Search cards"><kbd>/</kbd></label><select id="pack" aria-label="Product"><option value="">All sets</option><option value="ST01">ST01 · Starter</option><option value="DX01">DX01 · Deluxe</option><option value="EX01">EX01 · Expansion</option><option value="EX02">EX02 · Expansion</option><option value="PA01">PA01 · Paint</option></select>
 <button data-a="filter" id="filters" aria-label="Filters"><i data-i="filter"></i><span>Filters</span></button></div>
 </div><div class="under"><button id="toggleMine" class="btn" data-a="onlyMine" hidden></button><div id="options"></div>
-</div><div id="results"></div>
-<footer><strong>Gundam Assembler v0.03</strong><br>Personal fan reference · English cards and rules © BANDAI SPIRITS · © SUNRISE · © SUNRISE / MBS<br><a href="https://global.bandai-hobby.net/en-us/site/gundam-assemble/data/" target="_blank" rel="noopener">Card data</a> &nbsp; / &nbsp; <a href="https://global.bandai-hobby.net/en-us/site/gundam-assemble/rules-qa/" target="_blank" rel="noopener">Rules & FAQ</a> &nbsp; / &nbsp; 13 Dec 2026</footer>
+</div><div id="scaleBar" hidden></div><div id="results"></div>
+<footer><strong>Gundam Assembler v0.05</strong><br>Personal fan reference · English cards and rules © BANDAI SPIRITS · © SUNRISE · © SUNRISE / MBS<br><a href="https://global.bandai-hobby.net/en-us/site/gundam-assemble/data/" target="_blank" rel="noopener">Card data</a> &nbsp; / &nbsp; <a href="https://global.bandai-hobby.net/en-us/site/gundam-assemble/rules-qa/" target="_blank" rel="noopener">Rules & FAQ</a> &nbsp; / &nbsp; 13 Dec 2026</footer>
 </section>
 <aside id="side"></aside></main>
 <button id="float" data-a="mobile"></button>
